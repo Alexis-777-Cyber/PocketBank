@@ -1,0 +1,354 @@
+:root {
+ 
+ --glass: rgba(255, 255, 255, 0.05);
+
+  --border: rgba(255, 255, 255, 0.1);
+
+  --yellow: #fbbf24;
+
+  --green: #10b981;
+
+  --red: #ef4444;
+
+  --accent: #38bdf8;
+
+}
+
+
+body {
+
+  background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+
+  color: white;
+ 
+ font-family: 'Inter', sans-serif;
+
+  margin: 0;
+
+  display: flex;
+
+  justify-content: center;
+
+  min-height: 100vh;
+
+}
+
+
+.dashboard-container {
+
+  width: 100%;
+
+  max-width: 1100px;
+
+  padding: 40px;
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+}
+
+
+/* 1. NAVBAR - ESPACEMENT OPTIMISÉ */
+
+.navbar {
+
+  width: 100%;
+
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+padding: 20px 40px;
+
+  background: var(--glass);
+
+  backdrop-filter: blur(12px);
+
+  border: 1px solid var(--border);
+
+  border-radius: 50px;
+
+  margin-bottom: 50px;
+
+  box-sizing: border-box;
+
+}
+
+
+.nav-links {
+
+  display: flex;
+
+  gap: 40px;
+
+}
+
+
+/* 2. TITRE POCKETBANK */
+
+h1 {
+
+  text-transform: uppercase;
+
+  font-size: 3.5rem;
+
+  letter-spacing: 12px;
+
+  margin-bottom: 50px;
+ 
+ font-weight: 900;
+
+  text-align: center;
+
+}
+
+
+/* 3. GRILLE DES CARTES (COULEURS PRÉSERVÉES) */
+
+.balance-grid {
+
+  display: grid;
+
+  grid-template-columns: repeat(3, 1fr);
+
+  gap: 25px;
+
+  width: 100%;
+
+  margin-bottom: 50px;
+
+}
+
+
+.card {
+
+  padding: 35px;
+
+  border-radius: 24px;
+
+  background: var(--glass);
+
+  border: 1px solid var(--border);
+
+  backdrop-filter: blur(15px);
+ 
+ text-align: center;
+
+}
+
+
+.main-balance { border-top: 6px solid var(--yellow); }
+
+.main-balance h3 { color: var(--yellow); font-size: 2.2rem; }
+
+
+.income { border-top: 6px solid var(--green); }
+
+.income h3 { color: var(--green); font-size: 1.8rem; }
+
+
+.expense { border-top: 6px solid var(--red); }
+
+.expense h3 { color: var(--red); font-size: 1.8rem; }
+
+
+/* 4. FORMULAIRE AGRANDI AVEC MENU DÉROULANT */
+
+.glass-form {
+
+  display: grid;
+
+  grid-template-columns: 2fr 1fr 1fr 1fr auto;
+ /* Ajusté pour la nouvelle colonne Catégorie */
+
+  gap: 15px;
+
+  background: var(--glass);
+
+  padding: 30px;
+ 
+ border-radius: 20px;
+
+  border: 1px solid var(--border);
+
+  width: 100%;
+
+  box-sizing: border-box;
+
+  margin-bottom: 40px;
+
+}
+
+
+.glass-form input, 
+.glass-form select {
+
+  background: rgba(0, 0, 0, 0.3);
+
+  border: 1px solid var(--border);
+  
+color: white;
+
+  padding: 18px;
+
+  border-radius: 12px;
+
+  font-size: 1rem;
+
+  outline: none;
+
+}
+
+
+.glass-form button {
+
+  background: white;
+
+  color: black;
+
+  border: none;
+
+  padding: 0 30px;
+
+  border-radius: 12px;
+
+  font-weight: bold;
+
+  cursor: pointer;
+
+  transition: 0.3s;
+
+}
+
+
+/* 5. HISTORIQUE AVEC RECHERCHE ET FILTRES */
+
+.history-container {
+
+  width: 100%;
+
+  background: var(--glass);
+
+  padding: 30px;
+
+  border-radius: 24px;
+
+  border: 1px solid var(--border);
+
+}
+
+
+.search-input, .date-filter {
+
+  background: rgba(255, 255, 255, 0.05);
+
+  border: 1px solid var(--border);
+
+  color: white;
+
+  padding: 12px 20px;
+
+  border-radius: 12px;
+
+  flex: 1;
+
+  font-size: 0.9rem;
+
+}
+
+
+.export-btn {
+
+  background: var(--accent);
+
+  color: white;
+
+  border: none;
+
+  padding: 10px 20px;
+
+  border-radius: 10px;
+
+  cursor: pointer;
+
+  font-weight: bold;
+
+  transition: 0.3s;
+
+}
+
+
+.export-btn:hover { background: #0ea5e9; }
+
+
+.transaction-item {
+ 
+ display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+  padding: 20px;
+
+  background: rgba(255, 255, 255, 0.02);
+
+  margin-bottom: 12px;
+
+  border-radius: 15px;
+
+  border-left: 4px solid var(--border);
+
+}
+
+
+.info-block {
+
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 5px;
+ /* Espacement date/libellé préservé */
+}
+
+
+.date-text {
+
+  font-size: 0.8rem;
+
+  color: #94a3b8;
+
+}
+
+.import-btn {
+
+  background: transparent;
+
+  color: white;
+
+  border: 1px solid var(--border);
+
+  padding: 10px 20px;
+
+  border-radius: 12px;
+
+  font-weight: bold;
+
+  cursor: pointer;
+
+  transition: 0.3s;
+
+}
+
+
+.import-btn:hover {
+
+  background: rgba(255, 255, 255, 0.1);
+
+}
+
